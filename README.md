@@ -1,41 +1,38 @@
 # MTN — Master The News
 
-Open-source foundation for an Indonesian-language economic news, learning, and XAU/USD market-reaction research platform. Developer attribution: **Bagus Argana**.
+Open-source economic news and XAU/USD research project. Developer: **Bagus Argana**.
 
-## Current status
+## Current implementation
 
-This repository contains a responsive Next.js UI prototype. It is intentionally honest about its limitations: calendar entries and the candlestick preview are illustrative demo content; no live economic calendar, news feed, price feed, forecasting model, user accounts, or shared comment backend is connected. The sample dates are not a current trading calendar. Do not use the demo as a trading signal.
-
-The prototype includes a monochrome, mobile-first dashboard; event filters; an explainable macro-analysis chain; a schematic ten-candle M1 preview; reaction-measurement placeholders; and an H-1 discussion UI. Demo comments stay in the current browser session and are not shared or persisted.
+- Responsive, Indonesian-language calendar landing page and dedicated article routes (`/nfp`, `/cpi`, `/ppi`, `/fomc`, `/jobless-claims`, `/ism-services`, `/ism-manufacturing`).
+- Separate, educational indicator chains for each release; accordions describe what each input measures and its limitations.
+- Trading-terminal-inspired M1 scenario preview: nine varied schematic candles and an illustrative decisive tenth candle, with a BUY/SELL scenario switch.
+- Account menu and article actions are interface prototypes. Shared authentication, saved items, views/likes, and discussion storage are **not implemented**.
+- Calendar, release dates, forecast, previous, actual, market prices, and counts are **not connected to a live provider**. No invented values are presented as live. The chart is a scenario illustration, not historical price data or a prediction.
 
 ## Run locally
 
-Requirements: Node.js 20.9 or later.
+Requires Node.js 20.9+.
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open http://localhost:3000. Validate a production build with `npm run build`, then run it with `npm start`.
+Open http://localhost:3000. Validate with `npm run typecheck` and `npm run build`.
 
-## Next steps
+## Live-data and community roadmap
 
-1. Select licensed economic-calendar and market-price providers; retain attribution and respect their terms. Do not scrape or lightly rewrite copyrighted publisher articles/images.
-2. Implement server-side provider adapters, validation, caching, rate limits, and database migrations. Keep API keys in deployment secrets, never client code.
-3. Persist event snapshots (forecast, actual, previous, revisions, observation timestamp) and price candles so backtests avoid look-ahead bias.
-4. Build and evaluate probabilistic models with out-of-sample, walk-forward tests; publish sample size, definitions, costs, and calibration—not unsupported accuracy claims.
-5. Add authenticated community discussions with H-1 opening/closing enforced on the server, moderation/reporting, spam protection, privacy notice, and retention controls. The current client-only demo is not a public discussion service.
-6. Add automated tests, CI, dependency updates, monitoring, backups, and load testing before a public launch.
+1. Choose licensed calendar, consensus, and XAU/USD providers. Use official BLS, BEA, Department of Labor, Federal Reserve, and ISM releases where their terms permit; calendar consensus and market prices may require a separate licensed feed. Do not scrape publisher sites or disguise copied articles/images.
+2. Implement server-side provider adapters, normalized event schemas, provenance/timestamps, caching, validation, and rate limiting. Keep credentials out of browser code.
+3. Persist vintage snapshots for previous/forecast/actual/revisions and M1 candles. Backtests must use only data available at the time, account for time zones, revisions, spread, and slippage, and report sample size and out-of-sample results.
+4. Add account authentication, per-user saves/likes, genuine counters, and real-time discussion using a secured backend. Enforce the H-1 comment window on the server from the verified release schedule; add moderation, reporting, anti-spam, privacy, and retention controls.
+5. Add automated tests, CI, security review, monitoring, backups, accessibility checks, and load tests before serving thousands of users.
 
-## Security and production readiness
+The current H-1 copy describes the intended behavior; it does not pretend to unlock on a schedule until verified calendar data is connected.
 
-Basic response headers are configured in `next.config.ts`. This is a starting point, not a security certification. Before deployment, review the threat model, implement server-side authorization and input validation, add a restrictive Content Security Policy compatible with the hosting setup, protect secrets, configure abuse controls, and run dependency/build/security checks. Never treat user-generated comments as trusted HTML; render them as text.
+## Security and disclaimer
 
-## License
+This prototype is not production-ready or a security certification. Never trust client-side timestamps, counters, or authorization. Validate and rate-limit server actions; sanitize/render user text safely; protect secrets; configure a restrictive Content Security Policy before deployment.
 
-MIT for this repository's original code. Third-party data, logos, and news content are not covered by this license and remain subject to their own terms.
-
-## Disclaimer
-
-MTN is an educational research project, not financial advice or a guarantee of market direction or accuracy. News can produce volatile, two-sided price reactions. Test models and interfaces with historical/demo data before any real-world use.
+Educational research only, not financial advice or a guarantee of direction or accuracy. News can trigger volatile, two-sided price moves. Third-party data and media are governed by their own licenses; this project's original code is MIT-licensed.
